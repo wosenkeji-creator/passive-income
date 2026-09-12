@@ -13,6 +13,10 @@ credentials*
 apify_storage/
 storage/
 
+# p21 is an intentional independent Git root; the parent tracks only the
+# project-family decision and fact ledgers.
+/products/p21-workflow-regression/
+
 # Node
 node_modules/
 dist/
