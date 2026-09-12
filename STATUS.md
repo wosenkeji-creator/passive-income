@@ -3,7 +3,7 @@
 > 只记客观事实。不排优先级、不写判断、不写计划。
 > 开发类决策（做哪个、WIP、技术选型、杀掉哪个）去本仓库的 `DECISION_LOG.md`。
 
-最后更新：2026-09-01
+最后更新：2026-09-12
 
 ## WIP 占用
 
@@ -11,14 +11,15 @@ G0–G3 名额：**1 / 2**
 
 | 名额 | 产品 |
 |---|---|
-| 1 | p01 Apify Actors |
-| 2 | 空 —— p01 拿到 G3 前不开 |
+| 1 | p01 Apify Actors（一次性被动验证实验） |
+| 2 | 空（p21 冻结为候选，p22 尚未立项） |
 
 ## 全部产品
 
 | ID | 产品 | 渠道 | 阶段 | 上架日 | 累计收入 | 上次维护 |
 |---|---|---|---|---|---|---|
-| p01 | Apify Actors（WTTJ 职位） | Apify Store | G1 已过，G2 进行中（KYC 审核中，预计 2026-09-03 完成） | — | $0 | 2026-09-01 |
+| p01 | Apify Actors（WTTJ 职位） | Apify Store | G1 代码完成，等待 KYC/Console 定价与 Store 发布（D007） | — | $0 | 2026-09-12 |
+| p21 | 工作流回归测试 SaaS | Product Hunt, r/n8n, GitHub | 候选冻结（本地核心存在，未授权持续获客/运维） | — | $0 | 2026-09-06 |
 
 ## 未立项的候选（来自 Top20，不占 WIP）
 
@@ -47,3 +48,18 @@ p19（AI 内容矩阵）、p20（餐饮建站）已在调研中否掉，编号�
 - 2026-09-01 p01 提交 KYC 文件：Billing details（彭阿特、万安街道、泉州市）与 PayPal 收款方式
   （985064198@qq.com）已完成；身份验证审核中（Identity verification pending），预计 1-2 个工作日
   通过后可设置 Monetization 定价。定价已确定：$0.003/result，匹配市场领先者，靠功能区分而非低价竞争。
+- 2026-09-06 p21 立项（DECISION_LOG D005）：n8n/Make 工作流回归测试 SaaS，目标 $39/月 × 26 订阅。
+  SPEC.md 完成（分发渠道、单位经济、放弃条件齐全），P-0 复用调研完成（见 `/tmp/reuse_survey_workflow_testing.md`），
+  判定为 L4 组合现有组件。
+- 2026-09-06 p21 G1 核心功能完成（80%）：
+  - ✅ n8n-parser.ts（workflow 解析、凭据过滤、成本估算）
+  - ✅ snapshot-comparison.ts（结构变更、语义漂移、成本异常检测）
+  - ✅ alerts.ts（Resend 邮件、Slack webhook）
+  - ✅ 7/7 单元测试通过
+  - ✅ Next.js 前端 MVP（工作流上传、解析、可视化）
+  - ✅ Production build 成功
+  - 🚧 数据库层（Supabase schema 已设计，未部署）
+  - 🚧 定时调度（Vercel Cron + Inngest 未集成）
+  - 🚧 收款接入（Lemon Squeezy 未注册）
+  下一步：Supabase 部署、Vercel 部署、收款接入（预计 10 小时完成 G2）。
+- 2026-09-12 D007：按“只注册、收钱”的被动约束，p01 临时复活为唯一一次性验证实验；p21 冻结为候选，p22 未立项，不创建目录或伪造进度。
