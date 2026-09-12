@@ -18,7 +18,7 @@ G0–G3 名额：**1 / 2**
 
 | ID | 产品 | 渠道 | 阶段 | 上架日 | 累计收入 | 上次维护 |
 |---|---|---|---|---|---|---|
-| p01 | Apify Actors（WTTJ 职位） | Apify Store | G1 代码完成，等待 KYC/Console 定价与 Store 发布（D007） | — | $0 | 2026-09-12 |
+| p01 | Apify Actors（WTTJ 职位） | Apify Store | G1 代码完成；KYC 已通过、PPE 已启用；Store 发布被平台阻止，等待 Apify 支持处理（D007） | — | $0 | 2026-09-12 |
 | p21 | 工作流回归测试 SaaS | Product Hunt, r/n8n, GitHub | 候选冻结（本地核心存在，未授权持续获客/运维） | — | $0 | 2026-09-06 |
 
 ## 未立项的候选（来自 Top20，不占 WIP）
@@ -63,3 +63,4 @@ p19（AI 内容矩阵）、p20（餐饮建站）已在调研中否掉，编号�
   - 🚧 收款接入（Lemon Squeezy 未注册）
   下一步：Supabase 部署、Vercel 部署、收款接入（预计 10 小时完成 G2）。
 - 2026-09-12 D007：按“只注册、收钱”的被动约束，p01 临时复活为唯一一次性验证实验；p21 冻结为候选，p22 未立项，不创建目录或伪造进度。
+- 2026-09-12 p01 当前事实：Console 显示 KYC 已完成、PPE `job-result` $0.003/条为 Active；最终 Store 发布按钮返回通用 `cannot be published` 错误，Actor 仍为 Private。已向 Apify Intercom 提交人工支持请求；支持助手确认 Limited permissions 不是原因，并提示需等待人工检查。G2/G3 未通过，累计收入仍为 $0。

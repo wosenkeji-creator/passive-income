@@ -61,3 +61,4 @@
 - 2026-09-01 | SDK 在超预算时会**故意多扣一个事件**让平台终止运行。那一条已经收过钱，所以照常交付，之后才停 —— 不是丢掉它。
 - 2026-09-01 | 本地验证走真实 `Actor.charge` 而不只是测试替身，分两个 mode，因为一次运行验不了两件事：本地 `calculateEventPrice` 对任何事件都返回名义 $1 用于判断预算，但按声明价计费，声明 $0.003 时两者差 300 倍，没有哪个预算能既触发停止又匹配真实价格。`declared` 用 `APIFY_ACTOR_PRICING_INFO` 注入 `.actor/pricing.json`，验证所扣事件名确实是已声明的计费事件；`budget` 不声明价格让两侧一致、预算可达，验证预算耗尽会停止交付。突变：把事件名改成未声明的，`check:ppe` FAIL 退出 1 —— 未声明的事件在线上按 $0 计，Actor 会白跑。
 - 2026-09-01 | 未做且不代做：Apify Console 里应用 $0.003 定价、Store 上架。按 `CLAUDE.md` 的「支付/上架必须人工确认」，这两步留给人工。因此 G2 未过，代码侧的按次计费已完成。
+- 2026-09-12 | Store 发布最终按钮再次返回通用错误：`The Actor cannot be published at this time. Please contact support@apify.com`；Actor 仍为 Private。已通过 Apify Intercom 支持提交 Actor ID、权限等级和发布尝试信息；支持助手确认 Limited permissions 不是阻塞，并提示组织级 24 小时最多 5 次发布限制或账户/合规审查可能相关。已停止重复发布尝试，等待人工支持，不宣称 G2/G3。
