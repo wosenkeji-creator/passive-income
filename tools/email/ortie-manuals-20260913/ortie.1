@@ -1,0 +1,96 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH ortie 1  "ortie 2.2.0" 
+.SH NAME
+ortie \- CLI to manage OAuth 2.0 tokens
+.SH SYNOPSIS
+\fBortie\fR [\fB\-c\fR|\fB\-\-config\fR] [\fB\-a\fR|\fB\-\-account\fR] [\fB\-\-json\fR] [\fB\-\-log\-level\fR] [\fB\-\-log\-file\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] [\fIsubcommands\fR]
+.SH DESCRIPTION
+CLI to manage OAuth 2.0 tokens
+.SH OPTIONS
+.TP
+\fB\-c\fR, \fB\-\-config\fR \fI<PATH>\fR
+Override the default configuration file path.
+
+The given paths are shell\-expanded then canonicalized (if applicable). Other paths are merged with the first one, which allows you to separate your public config from your private one(s). Multiple paths can also be given at once, delimited by `:` like `$PATH` in a POSIX shell.
+.TP
+\fB\-a\fR, \fB\-\-account\fR \fI<NAME>\fR
+Override the default account.
+
+An account name corresponds to an entry in the table at the root level of your TOML configuration file.
+.TP
+\fB\-\-json\fR
+Enable JSON output.
+
+When set, command output (data or errors) is displayed as JSON string.
+.TP
+\fB\-\-log\-level\fR \fI<LEVEL>\fR
+Filter log output by level.
+
+When omitted, the `RUST_LOG` environment variable is consulted (it supports per\-target filters — see the `env_logger` documentation). When present, this flag overrides `RUST_LOG` entirely.
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+off: No logging
+.IP \(bu 2
+error: Errors only
+.IP \(bu 2
+warn: Warnings and errors
+.IP \(bu 2
+info: Informational messages and above
+.IP \(bu 2
+debug: Debug messages and above
+.IP \(bu 2
+trace: Trace messages and above (most verbose)
+.RE
+.TP
+\fB\-\-log\-file\fR \fI<PATH>\fR
+Append log output to the given file instead of stderr.
+
+Useful when interactive prompts (which always write to stderr) would otherwise be intermixed with log lines. The file is opened in append mode and created if it does not exist.
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print version
+.SH SUBCOMMANDS
+.TP
+ortie\-configure(1)
+Configure an account interactively
+.TP
+ortie\-auth(1)
+Get a fresh access token by running the account\*(Aqs OAuth grant
+.TP
+ortie\-token(1)
+Display and refresh an existing OAuth 2.0 access token
+.TP
+ortie\-repl(1)
+Start a persistent REPL session for one account
+.TP
+ortie\-manuals(1)
+Generate manual pages to the given directory
+.TP
+ortie\-completions(1)
+Generate completion script for the give shell(s) to the given directory
+.TP
+ortie\-help(1)
+Print this message or the help of the given subcommand(s)
+.SH EXTRA
+Report bugs to:
+  https://github.com/pimalaya/ortie/issues/
+
+Sponsoring:
+  https://pimalaya.org/sponsor/
+
+This program is part of Pimalaya, free software funded entirely by grants and donations.
+If you find it useful, consider sponsoring its development.
+.SH VERSION
+vv2.2.0 +rustls\-ring
+build: windows gnu x86_64
+git: unknown, rev unknown
+.SH AUTHORS
+Clément DOUIN (soywod) <pimalaya.org@posteo.net>

@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GitHub Opportunity & Issue Signal Monitor output",
+  "description": "Public GitHub issue and pull-request signals in the default dataset, plus a run summary in the default key-value store.",
+  "properties": {
+    "signals": {
+      "type": "string",
+      "title": "GitHub signals dataset",
+      "description": "Unique issue and pull-request signals that passed filters.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Matched and delivered signal counts and run accounting.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/run-summary"
+    }
+  }
+}

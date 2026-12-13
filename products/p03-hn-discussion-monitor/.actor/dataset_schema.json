@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Hacker News Discussion Hits",
+      "transformation": { "fields": ["objectID", "title", "author", "points", "numComments", "createdAt", "url", "type"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "objectID": { "label": "Object ID", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "author": { "label": "Author", "format": "text" },
+          "points": { "label": "Points", "format": "number" },
+          "numComments": { "label": "Comments", "format": "number" },
+          "createdAt": { "label": "Created", "format": "date" },
+          "url": { "label": "URL", "format": "link" },
+          "type": { "label": "Type", "format": "text" }
+        }
+      }
+    }
+  }
+}

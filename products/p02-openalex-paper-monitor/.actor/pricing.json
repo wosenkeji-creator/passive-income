@@ -1,0 +1,7 @@
+{
+  "paper-result": {
+    "eventTitle": "OpenAlex paper result delivered",
+    "eventDescription": "One matching OpenAlex work written to the dataset. Requests, duplicates, and filtered works are not charged.",
+    "eventPriceUsd": 0.005
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "OpenAlex Papers",
+      "transformation": { "fields": ["id", "title", "doi", "publicationDate", "citedByCount", "authors", "primaryLocation", "openAccess", "topics", "source"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "id": { "label": "OpenAlex ID", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "doi": { "label": "DOI", "format": "link" },
+          "publicationDate": { "label": "Publication date", "format": "date" },
+          "citedByCount": { "label": "Citations", "format": "number" },
+          "authors": { "label": "Authors", "format": "text" },
+          "primaryLocation": { "label": "Primary location", "format": "text" },
+          "openAccess": { "label": "Open access", "format": "text" },
+          "topics": { "label": "Topics", "format": "text" },
+          "source": { "label": "Source", "format": "text" }
+        }
+      }
+    }
+  }
+}

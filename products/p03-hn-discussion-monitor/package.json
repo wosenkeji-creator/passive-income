@@ -1,0 +1,24 @@
+{
+  "name": "hn-discussion-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hacker News Discussion Monitor (Unofficial) Apify Actor",
+  "main": "dist/main.js",
+  "files": ["dist", ".actor", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:local": "npm run build && node dist/main.js",
+    "test": "tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "apify": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": { "node": ">=18" }
+}

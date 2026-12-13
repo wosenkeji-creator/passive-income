@@ -15,7 +15,7 @@
 - 本项目 vs V6 / V7 / Dragon 等交易系统主线的资源分配与优先级
 - 跨项目的排序、路线图、100 天计划
 
-以上属于全局战略结论，归 `Desktop\DECISION_LOG.md`（该文件目前尚未创建）。
+以上属于全局战略结论，归 `Desktop\DECISION_LOG.md`（该文件已创建，读取其顶部 ACTIVE 条目）。
 若某条本项目决策会挤占交易系统的时间预算，**先停下，去全局层面确认，不在本文件里自行决定。**
 
 ## 维护规则
@@ -24,6 +24,109 @@
 - 决策变更时：旧条目标记 `REVOKED` + 日期 + 原因。**不删除。**
 - 口头指示与本文件冲突时：先指出冲突，确认后改文件，然后才执行。
 - 发现两条决策互相矛盾：这本身是最高优先级问题，先解决矛盾再干活。
+
+---
+
+## 2026-09-26 · D010 · 将第二个产品改为 GitHub 公开 Issue/PR 机会信号监控
+
+**状态：ACTIVE**
+
+在完成 Reddit、Amazon、GitHub 与 Hacker News 的复用、需求和条款调查后，所有者要求的三个产品组合调整为：保留已发布的 WTTJ，新增 GitHub 公开 Issue/PR 机会信号监控和 Hacker News Algolia 讨论监控。Reddit 因商业 API 需要 Reddit 另行书面授权且当前公开入口不稳定，降为候选，不直接发布；Amazon 因官方接口资格、卖家授权、网页反爬和成本风险，继续暂缓。
+
+### 选题裁定
+
+- `p01`：Welcome to the Jungle 公共职位数据（已发布）。
+- `p02`：GitHub Opportunity & Issue Signal Monitor（使用官方 REST API；只处理公开 Issue/PR，不收集邮箱或联系方式；支持可选用户 PAT 提高限额）。
+- `p03`：Hacker News Discussion Monitor（使用 Algolia 公共 API；支持按查询、标签、作者、时间和分值筛选，并按 objectID 增量去重）。
+
+### 发布闸门
+
+两个新 Actor 必须分别通过本地构建、测试、API smoke、远程构建和至少一次远程运行验证，再配置按实际输出事件计费和 Store 元数据。产品说明必须带 `Unofficial`，链接回官方来源并声明平台非关联方。目标仍是三个可运行产品，不承诺收入；上线后按 30 天运行和 90 天收入证据决定是否继续维护。
+
+---
+
+## 2026-09-26 · D009 · 按所有者明确授权扩展为三个 Apify Store 产品
+
+**状态：REVOKED（2026-09-26，由 D010 取代 Reddit 选题；三产品授权和 p01 范围保留）**
+
+所有者在 2026-09-26 明确要求：在现有 WTTJ Actor 之外，调研真实需求并直接准备、验证、发布两个真正不同的 Apify 产品，使公开产品总数达到 3 个。该授权覆盖并暂时取代 D007 中“p01 唯一被动验证主线、不得扩展产品线”的范围限制；D007 对单个 WTTJ 产品收入天花板和观察期限的判断仍保留。
+
+### 执行边界
+
+1. 现有 `p01` 保持不改产品方向；只修正展示标题、分类和非官方声明的一致性。
+2. 新增两个产品必须分别拥有独立的 `.actor` 配置、输入/输出 schema、README、按事件计费声明、可复现测试和至少一次远程构建/运行验证；禁止复制 WTTJ 代码后只换名称。
+3. 选题优先使用公开、低维护、无需用户登录凭据的标准 API 或公开数据出口。遇到官方认证、代理、验证码或站点条款不明确时，降级为“候选/不发布”，不上传空壳。
+4. 三个产品的市场需求、竞争和复用调查记录在各自项目的 `reuse_survey.md`；不能以 Store 搜索量替代运行验证或合规判断。
+5. 目标是 3 个已发布产品，而不是承诺收益。每个产品均按上线后 30 天 run、90 天收入记录，连续无陌生人 run 或维护超预算时停止投入。
+
+### 选题裁定（已被 D010 修正）
+
+- `p01`：Welcome to the Jungle 公共职位数据（已发布）。
+- `p02`：Reddit 公开话题与趋势结果（降为候选，未发布）。
+- `p03`：开发者社区讨论/发布监控（Hacker News Algolia 公共 API，保留）。
+
+### 复用证据
+
+各项目的 `reuse_survey.md` 记录 Apify 官方 Node SDK、Apify Actor 模板、目标 API、成熟开源库和被否决候选。若复用调查发现现成 Actor 已完整满足需求，优先调用或 fork，而不是重写。
+
+---
+
+<!-- D009 original entry retained below for audit history. -->
+
+<details>
+<summary>D009 原始文本（审计历史）</summary>
+
+## 2026-09-26 · D009 · 按所有者明确授权扩展为三个 Apify Store 产品
+
+**状态：ACTIVE**
+
+所有者在 2026-09-26 明确要求：在现有 WTTJ Actor 之外，调研真实需求并直接准备、验证、发布两个真正不同的 Apify 产品，使公开产品总数达到 3 个。该授权覆盖并暂时取代 D007 中“p01 唯一被动验证主线、不得扩展产品线”的范围限制；D007 对单个 WTTJ 产品收入天花板和观察期限的判断仍保留。
+
+### 执行边界
+
+1. 现有 `p01` 保持不改产品方向；只修正展示标题、分类和非官方声明的一致性。
+2. 新增两个产品必须分别拥有独立的 `.actor` 配置、输入/输出 schema、README、按事件计费声明、可复现测试和至少一次远程构建/运行验证；禁止复制 WTTJ 代码后只换名称。
+3. 选题优先使用公开、低维护、无需用户登录凭据的标准 API 或公开数据出口。遇到官方认证、代理、验证码或站点条款不明确时，降级为“候选/不发布”，不上传空壳。
+4. 三个产品的市场需求、竞争和复用调查记录在各自项目的 `reuse_survey.md`；不能以 Store 搜索量替代运行验证或合规判断。
+5. 目标是 3 个已发布产品，而不是承诺收益。每个产品均按上线后 30 天 run、90 天收入记录，连续无陌生人 run 或维护超预算时停止投入。
+
+### 选题裁定
+
+- `p01`：Welcome to the Jungle 公共职位数据（已发布）。
+- `p02`：Reddit 公开话题与趋势结果（优先采用公开 JSON/API 入口）。
+- `p03`：开发者社区讨论/发布监控（优先采用 Hacker News Algolia 公共 API，作为 Amazon 方向的低风险替代；Amazon 页面抓取需要代理/反爬处理，暂不直接发布）。
+
+### 复用证据
+
+各项目的 `reuse_survey.md` 记录 Apify 官方 Node SDK、Apify Actor 模板、目标 API、成熟开源库和被否决候选。若复用调查发现现成 Actor 已完整满足需求，优先调用或 fork，而不是重写。
+
+---
+
+</details>
+
+## 2026-09-13 · D008 · 额外准备轨道改为 Fab Unity 技术资产
+
+**状态：ACTIVE**
+
+G002 允许一个额外候选发现/准备轨道；本条把该轨道从 B2B Lead Generation OS 调整为 Fab Unity Project Asset Auditor。该候选不分配新的 legacy pNN 编号、不进入 G0–G3 WIP，不改变 D007 对 p01 唯一被动验证主线和 p21 冻结的裁定。
+
+### 依据
+
+- Fab 官方公开创作者分成 88%，发布流程包含 Trader Verification、税务、payout 和审核；公开付费技术资产存在价格与评分信号。
+- Unity 当前提交指南要求新资产使用 Unity 2022.3+；本候选已按该要求更新 manifest、文档和第三方声明。
+- 资产以静态 `.unitypackage` 交付，目标 AI 自主完成度估算 95.6%，边际交付成本接近 0；该数字不是实测收入或实测自动化率。
+- 本机没有 Unity Editor，因此包尚未完成导入/编译/smoke；没有 Fab listing、审核、订单或收入。
+
+### 执行边界
+
+1. 已允许的本地动作：复用 Project Curator、生成 `.unitypackage`、静态/归档 QA、更新文档和 listing draft。
+2. 保留人工节点：Epic/Fab 登录、Trader Verification、税务、payout 资格确认、Unity 实机 smoke 所需的环境、上传、公开 listing、平台审核和任何付款。
+3. First Dollar Experiment：人工节点完成且实机 smoke 通过后，只提交一个 `$29.99` listing；上线 30 天目标为一笔陌生订单。payout 不支持中国主体、两次不可修复拒审、每周维护超过 2 小时或 30 天零订单即停止。
+4. B2B 包降为观察，不注册、付款、发信或公开发布；p21 保持冻结。
+
+### 复用证据
+
+`E:\360MoveData\Users\Administrator\Desktop\_venture_staging\fab-unity-asset-auditor-20260913\REUSE-SURVEY.md` 记录 Unity 官方 API（L1）、`ogxd/project-curator` fork（L3）和 Fab `.unitypackage` 分发（L1）的候选与否决理由。
 
 ---
 

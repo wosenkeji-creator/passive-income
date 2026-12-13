@@ -1,0 +1,17 @@
+{
+  "title": "OpenAlex Paper Search & Citation Monitor (Unofficial) input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": { "title": "Search query", "type": "string", "description": "Search terms matched against OpenAlex works.", "default": "machine learning", "editor": "textfield" },
+    "filter": { "title": "OpenAlex filter", "type": "string", "description": "Optional OpenAlex filter expression, for example type:article or is_oa:true.", "editor": "textfield" },
+    "sort": { "title": "Sort order", "type": "string", "description": "Order by relevance, publication date, or citation count.", "enum": ["relevance_score:desc", "publication_date:desc", "cited_by_count:desc"], "default": "relevance_score:desc", "editor": "select" },
+    "perPage": { "title": "Results per API page", "type": "integer", "minimum": 1, "maximum": 200, "default": 100, "description": "OpenAlex page size.", "editor": "number" },
+    "maxItems": { "title": "Maximum papers", "type": "integer", "minimum": 1, "maximum": 1000, "default": 100, "description": "Maximum records returned and billed for this run.", "editor": "number" },
+    "fromDate": { "title": "From publication date", "type": "string", "description": "Optional ISO-8601 date; inclusive.", "editor": "textfield" },
+    "toDate": { "title": "To publication date", "type": "string", "description": "Optional ISO-8601 date; inclusive.", "editor": "textfield" },
+    "minCitedByCount": { "title": "Minimum citation count", "type": "integer", "minimum": 0, "maximum": 1000000, "description": "Convenience filter for cited_by_count.", "editor": "number" },
+    "emitOnlyNew": { "title": "Only emit new papers", "type": "boolean", "default": false, "description": "Suppress works emitted by an earlier run of this Actor.", "editor": "checkbox" },
+    "mailto": { "title": "Polite pool email", "type": "string", "description": "Optional email sent to OpenAlex as a polite-pool identifier. It is not stored or collected.", "editor": "textfield" }
+  }
+}

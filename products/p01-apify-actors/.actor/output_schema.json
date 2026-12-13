@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Welcome to the Jungle job scraper output",
+  "description": "Structured job postings delivered to the default dataset, plus a run summary in the default key-value store.",
+  "properties": {
+    "jobPostings": {
+      "type": "string",
+      "title": "Job postings",
+      "description": "Job postings matching the requested filters.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Run accounting and delivery summary.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/run-summary"
+    }
+  }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>被动收入 · 项目看板</title>
+  <style>
+    :root {
+      --ink: #17211f;
+      --muted: #68736e;
+      --paper: #f3f0e7;
+      --panel: #fbfaf5;
+      --line: #d9d5c8;
+      --teal: #167c73;
+      --teal-soft: #d8eee9;
+      --amber: #b26a14;
+      --amber-soft: #fae9c9;
+      --red: #b7473d;
+      --red-soft: #f8ddda;
+      --blue: #3c6798;
+      --blue-soft: #dfeaf7;
+      --shadow: 0 18px 45px rgba(23, 33, 31, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 34px 34px 64px; }
+    .masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { margin: 0 0 8px; color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 760px; font: 700 clamp(2.1rem, 4vw, 4.2rem)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .dek { margin: 16px 0 0; max-width: 680px; color: var(--muted); font-size: 16px; }
+    .stamp { min-width: 190px; padding: 14px 16px; border: 1px solid var(--line); background: rgba(251,250,245,.7); font-size: 12px; }
+    .stamp strong { display: block; margin-top: 4px; color: var(--ink); font: 700 17px/1.1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 30px; }
+    .metric { min-height: 122px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+    .metric-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .metric-value { margin-top: 12px; font: 700 37px/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.06em; }
+    .metric-note { margin-top: 11px; color: var(--muted); font-size: 12px; }
+    .metric.alert .metric-value { color: var(--red); }
+    .metric.good .metric-value { color: var(--teal); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(310px, .75fr); gap: 20px; align-items: start; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 0 0 12px; }
+    .section-head h2 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .filter { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; color: var(--muted); background: transparent; font-size: 12px; }
+    .filter[aria-pressed="true"] { border-color: var(--teal); color: #fff; background: var(--teal); }
+    .search { width: 160px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; outline: 0; background: var(--panel); font-size: 12px; }
+    .search:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+    .project-list { display: grid; gap: 12px; }
+    .project { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+    .project-top { display: flex; justify-content: space-between; gap: 16px; }
+    .project-id { color: var(--muted); font: 700 12px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .1em; }
+    .project h3 { margin: 5px 0 4px; font-size: 21px; }
+    .project-channel { color: var(--muted); font-size: 13px; }
+    .badge { flex: none; align-self: flex-start; border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 800; }
+    .badge.active { color: var(--teal); background: var(--teal-soft); }
+    .badge.waiting { color: var(--amber); background: var(--amber-soft); }
+    .badge.frozen { color: var(--blue); background: var(--blue-soft); }
+    .badge.observation { color: #6e5b98; background: #ebe5f7; }
+    .project-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 18px; }
+    .field { padding-top: 12px; border-top: 1px solid var(--line); }
+    .field-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .field-value { margin-top: 4px; font-size: 14px; }
+    .field-value strong { font-weight: 800; }
+    .blocker { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--red); background: var(--red-soft); font-size: 13px; }
+    .blocker strong { display: block; margin-bottom: 3px; color: var(--red); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .next { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--teal); background: #edf6f2; font-size: 13px; }
+    .next strong { display: block; margin-bottom: 3px; color: var(--teal); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .side { display: grid; gap: 20px; }
+    .panel { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+    .panel h2 { margin: 0 0 14px; font-size: 18px; }
+    .attention { display: grid; gap: 10px; }
+    .attention-item { display: grid; grid-template-columns: 12px 1fr; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .attention-item:last-child { padding-bottom: 0; border-bottom: 0; }
+    .dot { width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--red); }
+    .dot.amber { background: var(--amber); }
+    .dot.blue { background: var(--blue); }
+    .attention-item strong { display: block; margin-bottom: 2px; }
+    .timeline { display: grid; gap: 0; }
+    .event { position: relative; padding: 0 0 18px 20px; border-left: 1px solid var(--line); font-size: 13px; }
+    .event:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .event::before { content: ""; position: absolute; top: 3px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+    .event time { display: block; margin-bottom: 3px; color: var(--muted); font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .source { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .source a { color: var(--teal); }
+    .empty { display: none; padding: 26px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; background: rgba(251,250,245,.6); }
+    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } .side { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .shell { padding: 24px 16px 48px; } .masthead { display: block; } .stamp { margin-top: 18px; } .metrics { grid-template-columns: repeat(2, 1fr); } .section-head { display: block; } .controls { justify-content: flex-start; margin-top: 12px; } .project-grid, .side { grid-template-columns: 1fr; } .search { width: 100%; } }
+    @media (prefers-reduced-motion: no-preference) { .project { transition: transform .18s ease, box-shadow .18s ease; } .project:hover { transform: translateY(-2px); box-shadow: 0 22px 50px rgba(23,33,31,.12); } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Cashflow control room · 2026.09.14</p>
+        <h1>知道什么在推进，什么在等人。</h1>
+        <p class="dek">被动收入项目群的单页状态快照。先看阻塞，再看下一步；收入数字只记录已发生的订单和 payout。</p>
+      </div>
+      <div class="stamp">数据状态<strong>静态快照</strong>管线心跳：每日 10:00<br />页面刷新：手动</div>
+    </header>
+
+    <section class="metrics" aria-label="项目概览">
+      <article class="metric good"><div class="metric-label">G0–G3 WIP</div><div class="metric-value">1 / 2</div><div class="metric-note">p01 占用一个执行名额</div></article>
+      <article class="metric alert"><div class="metric-label">当前阻塞</div><div class="metric-value">2</div><div class="metric-note">Apify 支持；Fab 资格审核</div></article>
+      <article class="metric"><div class="metric-label">累计收入</div><div class="metric-value">$0</div><div class="metric-note">暂无订单、run 收入或 payout</div></article>
+      <article class="metric"><div class="metric-label">需要你操作</div><div class="metric-value">1</div><div class="metric-note">可选：Thunderbird Privacy Notice / QQ 授权码；Gmail 主路由不受影响</div></article>
+    </section>
+
+    <div class="workspace">
+      <section>
+        <div class="section-head">
+          <div><h2>项目队列</h2><p>按当前决策记录展示推进、等待和冻结状态。</p></div>
+          <div class="controls" aria-label="项目筛选">
+            <button class="filter" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter" data-filter="active" aria-pressed="false">推进中</button>
+            <button class="filter" data-filter="waiting" aria-pressed="false">有阻塞</button>
+            <button class="filter" data-filter="frozen" aria-pressed="false">冻结/观察</button>
+            <input class="search" id="search" type="search" placeholder="搜索项目…" aria-label="搜索项目" />
+          </div>
+        </div>
+        <div class="project-list" id="projectList">
+          <article class="project" data-status="waiting active" data-search="p01 Apify WTTJ 职位 Store 支持">
+            <div class="project-top"><div><div class="project-id">P01 · 主执行试点</div><h3>WTTJ 职位 Actor</h3><div class="project-channel">Apify Store · PPE 按结果计费</div></div><span class="badge waiting">等待人工支持</span></div>
+            <div class="project-grid"><div class="field"><div class="field-label">已完成</div><div class="field-value"><strong>代码、部署、KYC、PPE 定价</strong>；最新构建 1.0.7 成功，本地测试 35/35。</div></div><div class="field"><div class="field-label">收入</div><div class="field-value"><strong>$0</strong> · Actor 仍 Private</div></div></div>
+            <div class="blocker"><strong>卡点</strong>Store 发布返回 “The Actor cannot be published at this time”。本地 schema、PPE 与计费预检已通过，未发现可解释该错误的本地根因；当前按账户/组织级 Store eligibility 或合规审核处理。Intercom 已转人工同事，但最新消息仍显示 Not seen yet；Console 仍为 Private/Limited，Runs=0。</div>
+            <div class="next"><strong>下一步</strong>继续等待现有 Support Engineer 线程；支持助手提示已有 2 个同主题会话，不新建工单。收到明确解锁后只做一次发布验证。</div>
+          </article>
+
+          <article class="project" data-status="waiting active" data-search="Fab Unity Project Asset Auditor Unity 资产">
+            <div class="project-top"><div><div class="project-id">额外准备轨道 · D008</div><h3>Fab Unity Project Asset Auditor</h3><div class="project-channel">Fab · Unity `.unitypackage` 技术资产</div></div><span class="badge waiting">平台资格审核</span></div>
+            <div class="project-grid"><div class="field"><div class="field-label">已完成</div><div class="field-value"><strong>Unity 2022.3 与 Unity 6 导入 smoke 通过</strong>；19 payload、26 meta、扫描与 CSV 验证通过。代码级非变更审计通过；仍缺真实 Unity Editor 媒体截图与一次人工 GUI 确认。</div></div><div class="field"><div class="field-label">收入</div><div class="field-value"><strong>$0</strong> · 尚未上架</div></div></div>
+            <div class="blocker"><strong>卡点</strong>商家身份已由用户确认并选择；“商家验证”弹窗已打开，要求账号持有人核对预填资料并亲自勾选欧盟法规合规承诺。未读取或提交字段；税务和 payout 资格为用户此前报告的审核中状态（账户字段未读取），上传与 listing 提交仍是平台/人工节点。</div>
+            <div class="next"><strong>下一步</strong>账号持有人核对资料并完成法律承诺后，由平台继续验证；审核完成后，按 <a href="../../_venture_staging/fab-unity-asset-auditor-20260913/HUMAN-CHECKPOINT.md">人工卡点清单</a> 补一张真实 Unity Editor 报告截图并做最后确认，再提交一个 $29.99 listing 做 First Dollar Test。</div>
+          </article>
+
+          <article class="project" data-status="frozen" data-search="p21 工作流回归测试 SaaS n8n Make">
+            <div class="project-top"><div><div class="project-id">P21 · 候选冻结</div><h3>工作流回归测试 SaaS</h3><div class="project-channel">Product Hunt · r/n8n · GitHub</div></div><span class="badge frozen">冻结</span></div>
+            <div class="project-grid"><div class="field"><div class="field-label">已完成</div><div class="field-value"><strong>本地核心与生产构建</strong>；解析、快照比较、告警和前端 MVP 已存在。</div></div><div class="field"><div class="field-label">收入</div><div class="field-value"><strong>$0</strong> · 未部署</div></div></div>
+            <div class="blocker"><strong>卡点</strong>按 D007 保持冻结：数据库、调度、部署、收款和持续获客尚未授权启动。</div>
+            <div class="next"><strong>下一步</strong>暂不分配 WIP；等主试点结果或新的项目级决策。</div>
+          </article>
+        </div>
+        <div class="empty" id="empty">没有匹配的项目。</div>
+        <section class="panel observation-panel" aria-label="观察池" style="margin-top:20px;">
+          <h2>观察池（不占 WIP）</h2>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">这些方向已有公开需求信号，但当前没有获得准备轨道，不会偷偷变成进行中项目。</p>
+          <div class="attention">
+            <div class="attention-item"><span class="dot amber"></span><div><strong>Jira Workflow Drift Auditor · Forge-only</strong>公开竞品有安装量与价格；AI 自主度静态估算 97.0%。中国伙伴资格和 EFT/USD payout 未确认。</div></div>
+            <div class="attention-item"><span class="dot blue"></span><div><strong>窄公开数据 API / MCP</strong>目录有调用流量，但作者分成和中国收款仍未验证；不预付曝光费。</div></div>
+            <div class="attention-item"><span class="dot blue"></span><div><strong>B2B Lead Generation OS</strong>Gumroad 页面有价格信号，未观察到销量或收入；自主度估算 92.8%，保持观察。</div></div>
+            <div class="attention-item"><span class="dot amber"></span><div><strong>JetBrains Marketplace AI/MCP 微插件</strong>两个中国大陆 verified/trader 付费插件提供需求信号；自主度静态估算 95.5%，中国 payout 尚未验证。</div></div>
+          </div>
+        </section>
+        <div class="source">来源：<a href="../STATUS.md">STATUS.md</a>、<a href="../DECISION_LOG.md">DECISION_LOG.md</a>、<a href="../ASSET_INVENTORY_20260913.md">资产总表与账号交接协议</a>、<a href="../../Projects/Research-and-Experiments/passive-income-planning-2026/OPPORTUNITY_PIPELINE_20260913.md">机会管线快照</a>、<a href="../../_venture_staging/fab-unity-asset-auditor-20260913/LISTING-DRAFT.md">Fab listing draft</a>、p01 <a href="../products/p01-apify-actors/LOG.md">LOG.md</a>。看板不替代事实台账。</div>
+      </section>
+
+      <aside class="side">
+        <section class="panel"><h2>你现在需要做什么</h2><div class="attention">
+          <div class="attention-item"><span class="dot"></span><div><strong>一个可选邮箱节点</strong>Thunderbird 当前停在 Privacy Notice；若要启用 QQ 备用邮箱，需要完成提示并输入 QQ 授权码。Gmail 主路由不受影响。</div></div>
+          <div class="attention-item"><span class="dot amber"></span><div><strong>核对并完成交易者验证</strong>Fab“商家验证”弹窗已打开；预填资料和欧盟法规合规承诺需由账号持有人核对并亲自确认。</div></div>
+          <div class="attention-item"><span class="dot blue"></span><div><strong>不用处理冻结项目</strong>p21 暂停，不占新的执行工作。</div></div>
+        </div></section>
+        <section class="panel"><h2>最近发生</h2><div class="timeline">
+          <div class="event"><time>2026-09-13 · 邮箱人工节点</time>QQ 的 IMAP/SMTP TLS 连接测试均成功；本次 Apify 支持邮件触发 SMTP 登录失败，邮件未发出，等待在 Thunderbird 对话框中输入 QQ 网页生成的授权码。Gmail 继续作为自动路由，不受影响。</div>
+          <div class="event"><time>2026-09-13 · 最近复核</time>Apify 本地发布预检通过（actor/input/output/dataset schema、PPE 与计费一致）；未发现本地阻塞根因。支持 AI 已转交人工同事，消息仍为 Not seen yet，提示已有 2 个同主题会话。Console 仍 Private/Limited、Runs=0。QQ 支持邮件已尝试发送但因 SMTP 登录失败未发出。</div>
+          <div class="event"><time>2026-09-14</time>用户确认后选择 Fab“商家”身份并打开“商家验证”弹窗；未读取或提交身份资料，等待本人核对法律承诺。</div>
+          <div class="event"><time>2026-09-13</time>Fab 包使用 Unity 官方导出格式重建，2022.3 与 Unity 6 回导通过；只余人工 GUI 无副作用确认。</div>
+          <div class="event"><time>2026-09-13</time>p01 的 npm 测试与 PPE declared/budget 检查通过，收入仍为 $0。</div>
+          <div class="event"><time>2026-09-12</time>G002 / D007 / D008 维持：p01 主试点，Fab 唯一额外准备轨道。</div>
+          <div class="event"><time>2026-09-13 · 新鲜扫描</time>JetBrains Marketplace AI/MCP 微插件列入观察池；不占准备轨道，不注册、不付款、不发布。</div>
+        </div></section>
+        <section class="panel"><h2>邮箱控制面</h2><p style="margin:0 0 10px;color:var(--muted);font-size:13px;"><strong>最小运行配置：一个邮箱即可。</strong> Thunderbird 已发现 <strong>wosenkeji@gmail.com</strong>、<strong>wosenkeji2026@gmail.com</strong> 和 <strong>985064198@qq.com</strong>。三个地址目前分布在两个 Thunderbird profile：当前默认 profile 只有 Gmail，QQ 和第二个 Gmail 在独立 profile。当前已将 <strong>wosenkeji@gmail.com</strong> 指定为所有场景的共享回退；CLI 自动发信仍待单独授权验证。QQ 的 IMAP/SMTP TLS 连接测试均成功，但本次 SMTP 发信触发登录失败，等待人工输入 QQ 网页生成的授权码，不走 Ortie OAuth2：</p><table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="text-align:left;color:var(--muted);"><th style="padding:5px 0;border-bottom:1px solid var(--line);">场景</th><th style="padding:5px 0;border-bottom:1px solid var(--line);">发件别名</th><th style="padding:5px 0;border-bottom:1px solid var(--line);">状态</th></tr></thead><tbody><tr><td style="padding:5px 0;">Apify 支持</td><td><code>apify</code></td><td>共享回退 · 授权待验证</td></tr><tr><td style="padding:5px 0;">Fab / Unity</td><td><code>fab</code></td><td>共享回退 · 授权待验证</td></tr><tr><td style="padding:5px 0;">客户开发信</td><td><code>outreach</code></td><td>共享回退 · 发送前复核</td></tr><tr><td style="padding:5px 0;">客服与交付</td><td><code>support</code></td><td>共享回退 · 发送前复核</td></tr><tr><td style="padding:5px 0;">个人事务</td><td><code>personal</code></td><td>Thunderbird 已配置</td></tr></tbody></table><p style="margin:10px 0 0;color:var(--muted);font-size:12px;">账号注册表：<a href="../tools/email/ACCOUNTS.md">tools/email/ACCOUNTS.md</a>。不明确场景、批量或高风险邮件会先保存为草稿。</p></section>
+        <section class="panel"><h2>资产分层</h2><div class="attention">
+          <div class="attention-item"><span class="dot"></span><div><strong>直接推进</strong>p01 Apify、Fab Unity、邮箱控制面；每个项目的阻塞和人工节点都在上方项目卡与资产总表中。</div></div>
+          <div class="attention-item"><span class="dot amber"></span><div><strong>可复用但暂停</strong>p21 Workflow Regression SaaS、B2B Lead Generation OS；保留代码、SOP 和 QA 证据，不占 WIP。</div></div>
+          <div class="attention-item"><span class="dot blue"></span><div><strong>只读观察</strong>Harness registry 中未验证的项目不自动注册、部署、付款或发布。</div></div>
+        </div><p style="margin:12px 0 0;color:var(--muted);font-size:12px;"><a href="../ASSET_INVENTORY_20260913.md">打开完整资产总表与交接协议</a></p></section>
+        <section class="panel"><h2>看板规则</h2><p style="margin:0;color:var(--muted);font-size:13px;">只把已发生的事实放进收入和完成度。平台审核、KYC、税务、付款和公开发布仍标为人工/平台节点；每日状态心跳只在事实变化时更新台账和提醒，页面本身仍是静态快照，打开后手动刷新。</p></section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const filters = [...document.querySelectorAll('.filter')];
+    const cards = [...document.querySelectorAll('.project')];
+    const empty = document.getElementById('empty');
+    const search = document.getElementById('search');
+    let filter = 'all';
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const states = card.dataset.status.split(' ');
+        const matchesFilter = filter === 'all' || states.includes(filter);
+        const matchesSearch = !query || card.dataset.search.toLowerCase().includes(query);
+        const show = matchesFilter && matchesSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    filters.forEach(button => button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      filters.forEach(item => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+      render();
+    }));
+    search.addEventListener('input', render);
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "title": "GitHub opportunity and issue signals",
+    "description": "One public GitHub issue or pull request per dataset item.",
+    "type": "object",
+    "properties": {
+      "signalId": { "type": "string", "description": "Stable GitHub issue or pull request ID." },
+      "signalType": { "type": "string", "enum": ["issue", "pull_request"] },
+      "title": { "type": "string" },
+      "bodyExcerpt": { "type": "string" },
+      "url": { "type": "string", "format": "uri" },
+      "repository": { "type": "string" },
+      "repositoryId": { "type": "integer" },
+      "repositoryStars": { "type": "integer" },
+      "repositoryLanguage": { "type": ["string", "null"] },
+      "authorLogin": { "type": ["string", "null"] },
+      "state": { "type": "string" },
+      "labels": { "type": "array", "items": { "type": "string" } },
+      "createdAt": { "type": "string", "format": "date-time" },
+      "updatedAt": { "type": "string", "format": "date-time" },
+      "closedAt": { "type": ["string", "null"] },
+      "comments": { "type": "integer" },
+      "matchedKeywords": { "type": "array", "items": { "type": "string" } },
+      "source": { "type": "string", "enum": ["repository", "organization", "search"] }
+    }
+  }
+}

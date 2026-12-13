@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hacker News discussion monitor output",
+  "description": "Structured Hacker News hit signals in the default dataset; run accounting is in the default key-value store.",
+  "properties": {
+    "discussionHits": {
+      "type": "string",
+      "title": "Discussion hits",
+      "description": "Stories, comments, polls, and jobs matching the search input.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Search and billing summary for this run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/run-summary"
+    }
+  }
+}

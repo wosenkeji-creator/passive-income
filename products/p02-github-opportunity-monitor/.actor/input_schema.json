@@ -1,0 +1,21 @@
+{
+  "title": "GitHub Opportunity & Issue Signal Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repositories": { "title": "Repositories", "type": "array", "description": "owner/name repositories to inspect.", "editor": "stringList", "default": [], "items": { "type": "string" } },
+    "orgs": { "title": "Organizations", "type": "array", "description": "Public GitHub organizations; their repositories are discovered via the REST API.", "editor": "stringList", "default": [], "items": { "type": "string" } },
+    "query": { "title": "GitHub issue query", "type": "string", "description": "Optional GitHub search syntax, for example: good first issue language:TypeScript.", "editor": "textfield" },
+    "keywords": { "title": "Keywords", "type": "array", "description": "Case-insensitive terms matched against title, body, labels and repository name.", "editor": "stringList", "default": [], "items": { "type": "string" } },
+    "labels": { "title": "Labels", "type": "array", "description": "Only signals carrying at least one of these labels are returned.", "editor": "stringList", "default": [], "items": { "type": "string" } },
+    "states": { "title": "States", "type": "array", "description": "Issue states to fetch.", "editor": "select", "default": ["open"], "items": { "type": "string", "enum": ["open", "closed", "all"] } },
+    "includePullRequests": { "title": "Include pull requests", "type": "boolean", "description": "Include pull requests returned by GitHub issue endpoints.", "default": false, "editor": "checkbox" },
+    "minStars": { "title": "Minimum repository stars", "type": "integer", "description": "Ignore repositories with fewer than this number of stars.", "minimum": 0, "default": 0, "editor": "number" },
+    "languages": { "title": "Repository languages", "type": "array", "description": "Case-insensitive primary repository languages.", "editor": "stringList", "default": [], "items": { "type": "string" } },
+    "since": { "title": "Created since", "type": "string", "description": "ISO-8601 date. Used as a created/updated lower bound.", "editor": "textfield" },
+    "updatedSince": { "title": "Updated since", "type": "string", "description": "ISO-8601 date passed to GitHub and used for incremental runs.", "editor": "textfield" },
+    "maxItems": { "title": "Maximum signals", "type": "integer", "description": "Maximum number of unique signals to deliver in one run.", "minimum": 1, "maximum": 1000, "default": 100, "editor": "number" },
+    "githubToken": { "title": "GitHub token (optional)", "type": "string", "description": "Optional runtime-only token for higher API limits. Never stored by this Actor.", "editor": "textfield", "isSecret": true },
+    "emitOnlyNew": { "title": "Emit only new signals", "type": "boolean", "description": "Suppress URLs already emitted by this Actor in previous runs.", "default": false, "editor": "checkbox" }
+  }
+}

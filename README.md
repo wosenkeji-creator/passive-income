@@ -7,6 +7,8 @@ Top20 候选项的统一开发仓。多个互不依赖的独立产品，一个�
 开发决策看 `DECISION_LOG.md`（本仓库内，只管本项目怎么开发）。
 候选证据覆盖看 `TOP20_EVIDENCE.md`（不排序、不替代决策）。
 
+项目状态看板：[`dashboard/index.html`](dashboard/index.html)。这是从上述事实台账手动刷新生成的离线快照，用于查看推进项目、阻塞、下一步和累计收入；看板不替代台账。
+
 ## 结构
 ```
 products/pNN-slug/   独立产品，NN 锁定 Top20 编号

@@ -1,0 +1,7 @@
+{
+  "signal-event": {
+    "eventTitle": "GitHub issue or pull request signal delivered",
+    "eventDescription": "One unique public GitHub issue or pull-request signal written to the dataset after filtering. Results filtered out or duplicated within a run are not charged.",
+    "eventPriceUsd": 0.005
+  }
+}

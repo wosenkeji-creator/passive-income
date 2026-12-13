@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OpenAlex paper monitor output",
+  "description": "Structured OpenAlex metadata in the default dataset; run accounting is in the default key-value store.",
+  "properties": {
+    "paperResults": { "type": "string", "title": "Paper results", "description": "Matching OpenAlex works.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "runSummary": { "type": "string", "title": "Run summary", "description": "Search and billing summary for this run.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/run-summary" }
+  }
+}

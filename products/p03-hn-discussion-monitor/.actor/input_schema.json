@@ -1,0 +1,78 @@
+{
+  "title": "Hacker News Discussion Monitor (Unofficial) input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Words or phrases to find in Hacker News stories and comments.",
+      "default": "developer tools",
+      "editor": "textfield"
+    },
+    "searchMode": {
+      "title": "Search mode",
+      "type": "string",
+      "description": "Date order uses Algolia search_by_date; relevance uses search.",
+      "enum": ["date", "relevance"],
+      "default": "date",
+      "editor": "select"
+    },
+    "tags": {
+      "title": "Content types",
+      "type": "array",
+      "description": "Limit results to story, comment, poll, or job records.",
+      "editor": "select",
+      "items": { "type": "string", "enum": ["story", "comment", "poll", "job"] },
+      "default": ["story", "comment"]
+    },
+    "author": {
+      "title": "Author",
+      "type": "string",
+      "description": "Exact Hacker News username, without an @ prefix.",
+      "editor": "textfield"
+    },
+    "numericFilters": {
+      "title": "Algolia numeric filters",
+      "type": "string",
+      "description": "Optional Algolia filters, for example points>=10,story_text_length>100.",
+      "editor": "textfield"
+    },
+    "minPoints": {
+      "title": "Minimum points",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "Convenience filter appended to numericFilters as points>=N.",
+      "editor": "number"
+    },
+    "fromDate": {
+      "title": "From date",
+      "type": "string",
+      "description": "Optional ISO-8601 timestamp; includes records created at or after this time.",
+      "editor": "textfield"
+    },
+    "toDate": {
+      "title": "To date",
+      "type": "string",
+      "description": "Optional ISO-8601 timestamp; includes records created at or before this time.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum items",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "description": "Maximum records returned and billed for this run.",
+      "editor": "number"
+    },
+    "emitOnlyNew": {
+      "title": "Only emit new records",
+      "type": "boolean",
+      "default": false,
+      "description": "Suppress objectIDs already emitted by earlier runs of this Actor.",
+      "editor": "checkbox"
+    }
+  }
+}

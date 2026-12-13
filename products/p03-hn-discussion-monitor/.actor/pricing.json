@@ -1,0 +1,7 @@
+{
+  "hn-discussion-result": {
+    "eventTitle": "Hacker News discussion hit delivered",
+    "eventDescription": "One matching public Hacker News hit written to the dataset. Requests and filtered or duplicate hits are not charged.",
+    "eventPriceUsd": 0.005
+  }
+}

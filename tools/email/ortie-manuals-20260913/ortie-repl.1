@@ -1,0 +1,15 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH repl 1  "repl " 
+.SH NAME
+repl \- Start a persistent REPL session for one account
+.SH SYNOPSIS
+\fBrepl\fR [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+Start a persistent REPL session for one account.
+.PP
+The account token is read from storage once, on first use, and held in memory for the session, so the keyring is unlocked a single time instead of on every command. Each input line is a `token` or `auth` subcommand (e.g. `token show`, `auth get`); type `quit` (or send EOF) to end.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)

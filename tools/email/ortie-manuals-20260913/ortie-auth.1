@@ -1,0 +1,25 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH auth 1  "auth " 
+.SH NAME
+auth \- Get a fresh access token by running the account\*(Aqs OAuth grant
+.SH SYNOPSIS
+\fBauth\fR [\fB\-h\fR|\fB\-\-help\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+Get a fresh access token by running the account\*(Aqs OAuth grant.
+.PP
+Start an authorization\-code, device or client\-credentials grant, or resume one with a redirected URI or device code.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.SH SUBCOMMANDS
+.TP
+auth\-get(1)
+Initiate a new OAuth 2.0 grant from scratch
+.TP
+auth\-resume(1)
+Resume an existing OAuth 2.0 grant flow
+.TP
+auth\-help(1)
+Print this message or the help of the given subcommand(s)
